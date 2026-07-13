@@ -27,15 +27,25 @@ system/                    # recursively pinned into the agent's context
 ├── persona/               # role and durable operating principles
 ├── memfs/                 # memory-routing and organization rules
 ├── support/               # response and diagnostic procedures
-└── platform/              # compact durable domain knowledge
+├── platform/              # compact durable Letta platform knowledge
+├── code/                  # Letta Code, app, Channels, CLI, and runtime guidance
+├── letta-code/            # deployment-surface distinctions
+└── lettabot/              # compact migration/deprecation boundary
 
 reference/                 # detailed material loaded only when needed
 ├── architecture/          # explanatory notes and deeper models
-└── examples/              # synthetic examples, never real user records
+├── patterns/              # generalized diagnostic lessons without reporter data
+└── examples/              # synthetic schemas, never real user records
 
-skills/                    # repeatable workflows (omitted or simplified here)
+skills/                    # repeatable workflows, including safe snapshot publishing
 users/                     # privacy boundary; no user records are published
 ```
+
+The `system/` files are sanitized versions of real compact memory blocks used by Ezra. Detailed incident archives and user-derived operational records remain private; the examples under `reference/examples/` are synthetic.
+
+The pattern library preserves lessons learned from support work while removing the reporter, evidence links, identifiers, and incident-specific narrative.
+
+This is an occasional snapshot, not authoritative product documentation. Version-specific details can age; verify current behavior against Letta's docs and source.
 
 ## Core design
 
