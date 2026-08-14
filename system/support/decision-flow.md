@@ -15,3 +15,7 @@ Before escalating, verify:
 - Is the failure reproducible?
 - What evidence makes this a product issue rather than configuration or provider behavior?
 - Is the user's proposed solution actually the product requirement, or only evidence of the pain?
+
+Frame issue titles around the simplest confirmed user experience: what surface the user used, what they did, and what failed or appeared. Put logs, suspected components, and boundary hypotheses in evidence/notes unless source or backend inspection confirms the mechanism.
+
+A recovery-time update such as “working now” does not establish causality when several boundaries changed. Record the successful control separately and rerun the discriminating test before naming a root cause.

@@ -14,8 +14,8 @@ description: Public-safe compact guidance for this topic
 
 - `system/` pinning is recursive. Anything volatile/dynamic should live outside `system/` and be read on demand.
 - Files are the representation of agent memory/context, not just storage; editing `system/` edits pinned prompt after sync/recompile.
-- Use compact pinned indexes and `[[reference/...]]` links for progressive disclosure.
-- `[[path]]` is a discovery link, not an automatic include or semantic retrieval instruction. External file bodies enter context only after an explicit filesystem read. Current docs say external paths/descriptions are visible, but current public git-MemFS renderers may show only generic external paths while skill descriptions remain visible; do not depend on an external file description as the sole retrieval trigger.
+- Use compact pinned indexes and concrete double-bracket links such as `[[reference/architecture/conversations-and-memory.md]]` for progressive disclosure.
+- A double-bracket path is a discovery link, not an automatic include or semantic retrieval instruction. External file bodies enter context only after an explicit filesystem read. Current docs say external paths/descriptions are visible, but current public git-MemFS renderers may show only generic external paths while skill descriptions remain visible; do not depend on an external file description as the sole retrieval trigger.
 - `/doctor` is the first-line memory/context cleanup path. Context and memory are the same conceptual problem in Letta; distinguish pinned memory, on-demand MemFS, tool definitions, and conversation history only when debugging token pressure.
 - Letta Code `0.28.4+` disables inherited GPG signing for harness-managed MemFS Git operations. For `gpg: signing failed: No secret key` during memory initialization/writes/rebase/reflection on older builds, update before changing global Git config or assuming a real merge conflict.
 

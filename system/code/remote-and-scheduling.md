@@ -12,14 +12,18 @@ description: Public-safe compact guidance for this topic
 
 ## Scheduling / cron rules
 
-- Cron is runtime/listener-owned, not Cloud-only. It works with API/Constellation and Local backend when a schedule-capable Letta Code runtime is online.
-- Tasks live in `~/.letta/crons.json`; use `letta cron add/list/get/delete` or supported listener/App flows. Do not hand-edit the file except as last-resort repair.
+- Scheduling ownership depends on the runner. Local-runner tasks require an online schedule-capable runtime; durable Cloud-runner tasks use Cloud scheduling. Inspect installed help before relying on runner-selection flags.
+- Local-runner tasks live in the runtime's local cron store; Cloud-runner tasks use Cloud schedule endpoints. Use `letta cron add/list/get/delete` or supported listener/App flows. Do not hand-edit local state except as last-resort repair.
 - `letta cron add` needs name, description, prompt, schedule selector, and agent (unless env provides it). Schedule selectors include `--every`, `--at`, and `--cron`.
-- Conversation scope matters: omitted/default, explicit `conv-*`, and `--conversation new` behave differently. `new` creates searchable conversations; do not recommend auto-deletion as the default cleanup path.
+- Conversation scope is version-sensitive. In current releases, omitted `--conversation` means `new`; `self` captures the active conversation, `default` remains explicit, and a concrete conversation ID pins that thread. Existing schedules are not rewritten by an upgrade.
+- Recurring Cloud cron expressions use UTC, while raw local-runner cron uses the computer timezone. One-time `--at` values are parsed by the creating process and stored as an absolute time.
+- Fresh schedule-created conversations remain searchable; do not recommend auto-deletion as the default cleanup path.
 - `last_run_outcome: "queued"` only proves scheduler handoff, not completed model execution. Check visible scheduled messages, listener logs, assistant responses, tool calls, and channel output.
+- Keep recurring schedules as stable triggers that tell the agent to read the current procedure/state from a canonical skill or memory file. Do not embed mutable appointments or task state directly into the schedule prompt.
 
 ## Channels + schedules
 
+- Scheduled channel sends require the scheduled conversation to match the channel route and execute within the same listener-owned topology. If the channel tool is absent, compare route conversation, scheduler owner, and runtime ownership before blaming the model.
 - If schedule UI says device/cron connection unavailable, check selected device/environment and whether a runtime is online. The red-dot/UUID-like environment entry means no computer/runtime is currently available to execute code.
 
 ## Desktop/web device picker

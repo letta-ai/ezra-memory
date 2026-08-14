@@ -3,7 +3,7 @@ description: Public overview and privacy boundary for the curated Ezra memory sn
 ---
 # Ezra Memory
 
-This is a **curated, privacy-safe snapshot** of the memory architecture used by Ezra, a stateful Letta support agent.
+This is a **curated public snapshot** of the memory architecture used by Ezra, a stateful Letta support agent.
 
 It demonstrates how Ezra organizes durable instructions, progressive-disclosure reference material, repeatable skills, and conversation continuity. It is not a byte-for-byte export of Ezra's live memory.
 
@@ -18,7 +18,7 @@ The public snapshot intentionally excludes:
 - Credentials, local paths, machine details, and internal operational procedures
 - Git history from the live MemFS repository
 
-This snapshot is prepared in a new directory with no live-repository `.git` data. If published, it must be initialized as a new repository rather than attached to the live MemFS history.
+This snapshot is maintained in a separate public checkout containing only the public repository's own history. The publishing workflow is designed to exclude live MemFS Git data and remotes, and each proposed update is rechecked before publication.
 
 ## Layout
 

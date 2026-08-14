@@ -16,9 +16,14 @@ description: Public-safe compact guidance for this topic
 ## Agent SDK / App Server
 
 - Greenfield TypeScript package: `@letta-ai/letta-agent-sdk`; import `LettaAgentClient`. Older `@letta-ai/letta-code-sdk` is deprecated/renamed.
-- Agent SDK package and permission-mode names are version-sensitive; ask/check installed package before correcting user code.
-- In published Agent SDK `0.2.6`, non-default Cloud conversations use conversation-scoped managed sandboxes when supported, `sandbox.terminateOnClose` defaults to `false`, and an expired sandbox raises `CloudManagedSandboxExpiredError` before the next input so callers can open a new session for the same conversation and retry the unsent turn. The Jul 11 docs page still incorrectly says the default is `true`; prefer installed package behavior until docs catch up.
+- Agent SDK package, permission modes, transports, and exact Letta Code pins are version-sensitive; check the installed package before correcting user code.
+- Agent SDK `0.5.0+` Local/App Server clients use one bidirectional socket. Legacy split control/stream clients are incompatible with that protocol generation.
+- Newer Agent SDK releases expose session-scoped tool, skill-source, repository, MCP, and stateless options as temporary runtime surfaces. Do not assume they mutate the agent's persisted defaults; verify the exact installed package contract.
+- Agent SDK `0.7.x` adds caller-supplied operation IDs and a transcript accumulator for reconciling optimistic live events with server history. Reuse a stable operation ID for retries of the same logical input instead of resubmitting indistinguishable turns.
+- A package dependency does not install or negotiate its Letta Code version into a selected Cloud sandbox. Use behavioral capability checks rather than inferring the hosted runtime from the SDK version.
 - Remote SDK sessions use App Server websockets. Serverless callers should keep a long-lived controller/worker near App Server for websocket/session affinity and per-runtime locks.
+- Portable browser and React Native clients exist, but an organization-wide Letta credential must not be shipped in client code. Multi-user products should use their own application authentication and keep the Letta credential on a backend unless a documented user-scoped token flow is available.
+- For raw App Server clients, register event handlers before sending input, keep the socket open, and derive progress/completion from streamed and terminal events. This is distinct from higher-level SDK prompt conveniences.
 
 ## PATCH shape
 
